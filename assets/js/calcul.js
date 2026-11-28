@@ -128,6 +128,24 @@
     });
   }
 
+  /* Prix moyen toutes taxes à partir des montants hors taxes de contenu/prix.js. */
+  function prixMoyen(prix) {
+    var ht = prix.materielHT + prix.poseHT;
+    var tva = Math.round(ht * prix.tva / 100);
+    return { materielHT: prix.materielHT, poseHT: prix.poseHT, tva: tva, ttc: ht + tva };
+  }
+
+  /* Pour un montant de devis : MaPrimeRénov' de chaque profil et reste à payer AVANT la prime CEE.
+     L'aide ne dépasse jamais le taux d'écrêtement appliqué à la dépense retenue (plafonnée). */
+  function resteACharge(devis, aides) {
+    var retenue = Math.min(devis, aides.plafondDepensePAC);
+    return aides.profils.map(function (profil) {
+      var forfait = aides.pompeAChaleurAirEau[profil.id] || 0;
+      var mpr = Math.min(forfait, Math.round(retenue * (aides.ecretement[profil.id] || 0)));
+      return { profil: profil, mpr: mpr, reste: devis - mpr };
+    });
+  }
+
   /* Économies annuelles estimées, en fourchette (euros arrondis à la dizaine). */
   function economies(chauffage, facture, energie) {
     if (!(chauffage === "gaz" || chauffage === "fioul")) return null;
@@ -156,6 +174,7 @@
   var api = {
     euros: euros, departement: departement, region: region, plafonds: plafonds, tranches: tranches,
     profilDepuisRevenu: profilDepuisRevenu, trouverProfil: trouverProfil, evaluer: evaluer,
+    prixMoyen: prixMoyen, resteACharge: resteACharge,
     economies: economies, normaliserTelephone: normaliserTelephone, emailValide: emailValide,
   };
   if (typeof module === "object" && module.exports) module.exports = api;

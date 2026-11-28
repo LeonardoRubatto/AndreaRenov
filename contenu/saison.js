@@ -13,7 +13,7 @@ window.SAISON = {
 
   hiver: {
     titre: "Quelles aides pour remplacer votre chaudière ?",
-    sousTitre: "Une estimation claire, d’après le barème officiel 2026.",
+    sousTitre: "Une estimation claire, en six questions.",
     photo: "cheminee",
     photoAlt: "Toit d’une maison à l’aube, la fumée de la chaudière s’élève dans la lumière dorée.",
     photoPosition: "30% 35%",
@@ -25,7 +25,7 @@ window.SAISON = {
 
   ete: {
     titre: "Préparez l’hiver : quelles aides pour une pompe à chaleur ?",
-    sousTitre: "Une estimation claire, d’après le barème officiel 2026.",
+    sousTitre: "Une estimation claire, en six questions.",
     photo: "pac-brique",
     photoAlt: "Pompe à chaleur air/eau dans le jardin d’une maison en brique, en fin d’après-midi.",
     photoPosition: "50% 45%",

@@ -11,6 +11,7 @@ window.AIDES = {
   source: {
     titre: "Guide Anah « Les aides financières en 2026 », édition de septembre 2026",
     court: "Barème Anah au 1er janvier 2026",
+    repere: "Montants du barème Anah 2026", // repère affiché sous le bouton d’accueil
     url: "https://www.anah.gouv.fr/document/guide-des-aides-financieres-0226",
   },
 

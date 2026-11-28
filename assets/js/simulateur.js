@@ -461,7 +461,7 @@
             ["Peu importe", "Le matin", "Le midi", "Après 17 h"].map(function (m, i) { return '<button type="button" class="bascule-choix" data-creneau="' + m + '" aria-pressed="' + (i === 0) + '">' + m + "</button>"; }).join("") +
           "</div></fieldset>" +
         '<div class="piege" aria-hidden="true"><label>Laissez ce champ vide <input name="site_web" tabindex="-1" autocomplete="off"></label></div>' +
-        '<div class="accord"><input id="c-accord" type="checkbox" required aria-describedby="e-accord"><label for="c-accord">J’accepte d’être rappelé au sujet de mon projet. Mes réponses sont conservées pour préparer cet appel (<a href="confidentialite.html" target="_blank" rel="noopener">confidentialité</a>).</label></div>' +
+        '<div class="accord"><input id="c-accord" type="checkbox" required aria-describedby="e-accord"><label for="c-accord">Je demande à être rappelé au sujet de mon projet de pompe à chaleur. Mes réponses sont conservées pour préparer cet appel (<a href="confidentialite.html" target="_blank" rel="noopener">confidentialité</a>).</label></div>' +
         '<p class="erreur-champ" id="e-accord"></p>' +
         '<button class="bouton-sim bouton-large bouton-pan" type="submit"><span>Demander un rappel</span></button>' +
         '<p class="contact-rassurance"><svg aria-hidden="true" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Votre numéro reste entre nous : il n\'est ni vendu ni cédé. Andreas appelle depuis le <span class="nowrap">' + echapper(SITE.telephone.affiche) + "</span>.</span></p>" +
@@ -496,7 +496,7 @@
       erreur(form, "e-prenom", "c-prenom", prenom ? "" : "Indiquez votre prénom."),
       erreur(form, "e-tel", "c-tel", tel ? "" : "Saisissez un numéro français à 10 chiffres, par exemple 06 12 34 56 78."),
       erreur(form, "e-email", "c-email", !email || C.emailValide(email) ? "" : "Cette adresse email semble incomplète."),
-      erreur(form, "e-accord", "c-accord", form.querySelector("#c-accord").checked ? "" : "Cochez la case pour que je puisse vous rappeler."),
+      erreur(form, "e-accord", "c-accord", form.querySelector("#c-accord").checked ? "" : "Cochez la case pour demander ce rappel."),
     ].every(Boolean);
     if (!ok) { var premier = form.querySelector('[aria-invalid="true"]'); if (premier) premier.focus(); return; }
 
@@ -532,6 +532,8 @@
       bareme: AIDES.source.court + " (vérifié le " + AIDES.verifieLe + ")",
       origine: window.MESURE ? window.MESURE.origine() : {},
       consentement: true,
+      // Preuve de la demande de rappel : le texte exact que le visiteur a coché.
+      demandeTexte: form.querySelector('label[for="c-accord"]').textContent.trim(),
       site_web: form.site_web.value,
     };
 

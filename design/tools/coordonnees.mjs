@@ -17,6 +17,8 @@ const FICHIERS = [
   "backend/apps-script.gs",
   "backend/INSTALLATION.md",
   "index.html",
+  "prix.html",
+  "contact.html",
   "mentions-legales.html",
   "confidentialite.html",
   "robots.txt",

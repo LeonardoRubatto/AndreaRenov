@@ -140,3 +140,30 @@ test("téléphone et email", () => {
   assert.ok(C.emailValide("marie.dupont@orange.fr"));
   assert.ok(!C.emailValide("marie@orange"));
 });
+
+const { PRIX } = charger("contenu/prix.js");
+
+test("prix moyen ADEME : hors taxes, TVA et total", () => {
+  const m = C.prixMoyen(PRIX);
+  assert.equal(m.materielHT + m.poseHT, 16960);
+  assert.equal(m.tva, 933);
+  assert.equal(m.ttc, 17893);
+});
+
+test("reste à payer avant CEE, par profil", () => {
+  const lignes = C.resteACharge(17900, AIDES);
+  assert.deepEqual(Array.from(lignes, (l) => l.mpr), [5000, 4000, 3000, 0]);
+  assert.deepEqual(Array.from(lignes, (l) => l.reste), [12900, 13900, 14900, 17900]);
+});
+
+test("reste à payer : l'écrêtement limite l'aide sur une petite dépense", () => {
+  const lignes = C.resteACharge(5000, AIDES);
+  assert.deepEqual(Array.from(lignes, (l) => l.mpr), [4500, 3750, 3000, 0]);
+});
+
+test("questions fréquentes : index.html est à jour avec contenu/faq.js (sinon : node design/tools/faq.mjs)", async () => {
+  const { pageAJour } = await import("../design/tools/faq.mjs");
+  const page = readFileSync(new URL("index.html", racine), "utf8").replace(/\r\n/g, "\n");
+  assert.equal(pageAJour(page), page);
+  assert.ok(!/\{\w+\}/.test(page.slice(page.indexOf("<!-- faq:debut -->"), page.indexOf("<!-- faq:fin -->"))), "un montant n'a pas été remplacé");
+});

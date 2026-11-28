@@ -650,3 +650,230 @@ html { scroll-padding-top: calc(var(--entete) + var(--haut) + 12px); }
 .contact-moyen > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 .contact-moyen strong[data-site="telephone"] { white-space: nowrap; }
 @media (max-width: 359px) { .contact-moyen { gap: 12px; padding: 12px; } }
+
+/* ================================================================================================
+   Téléphone : des réponses grandes et lisibles qui occupent la hauteur de l'écran.
+   Les tailles suivent la hauteur visible (--ecran-visible) ; vérification : node tests/ecrans.mjs
+   ================================================================================================ */
+@media (max-width: 959px) {
+  .simulateur:not(.fini) .sim-etape, .simulateur:not(.fini) .question { flex: 1; display: flex; flex-direction: column; }
+  .simulateur:not(.fini) .question-titre { font-size: clamp(1.4375rem, calc(var(--ecran-visible) * 0.046), 2.5rem); line-height: 1.12; }
+  .simulateur:not(.fini) .question-aide { font-size: clamp(0.9375rem, calc(var(--ecran-visible) * 0.023), 1.1875rem); line-height: 1.4; }
+  .simulateur:not(.fini) .tuiles:not(.tuiles--nombres) { flex: 1 1 auto; display: flex; flex-direction: column; margin-top: clamp(8px, calc(var(--ecran-visible) * 0.022), 20px); gap: clamp(5px, calc(var(--ecran-visible) * 0.012), 12px); }
+  .simulateur:not(.fini) .tuiles:not(.tuiles--nombres) .tuile { flex: 1 1 auto; padding-top: 4px; padding-bottom: 4px; min-height: clamp(46px, calc(var(--ecran-visible) * 0.074), 66px); max-height: 118px; gap: 16px; padding-right: 52px; }
+  .simulateur:not(.fini) .tuile-libelle { font-size: clamp(1rem, calc(var(--ecran-visible) * 0.0255), 1.375rem); }
+  .simulateur:not(.fini) .tuile-detail { font-size: clamp(0.8125rem, calc(var(--ecran-visible) * 0.019), 1.0625rem); }
+  .simulateur:not(.fini) .tuile-icone { width: clamp(32px, calc(var(--ecran-visible) * 0.068), 58px); height: clamp(32px, calc(var(--ecran-visible) * 0.068), 58px); border-radius: 14px; }
+  .simulateur:not(.fini) .tuile-icone svg { width: 54%; height: 54%; }
+  .simulateur:not(.fini) .tuile:has(.tuile-detail) .tuile-icone { width: 40px; height: 40px; }
+  .simulateur:not(.fini) .tuile:has(.tuile-detail) .tuile-detail { font-size: 0.875rem; line-height: 1.25; }
+  .simulateur:not(.fini) .tuile::after { width: 26px; height: 26px; margin-top: -13px; right: 16px; }
+  .simulateur:not(.fini) .tuiles--nombres { flex: 1 1 auto; grid-template-rows: repeat(2, minmax(clamp(56px, calc(var(--ecran-visible) * 0.09), 76px), 1fr)); max-height: 300px; }
+  .simulateur:not(.fini) .tuiles--nombres .tuile { font-size: clamp(1.625rem, calc(var(--ecran-visible) * 0.044), 2.5rem); }
+  .simulateur:not(.fini) .tuiles--nombres .tuile:last-child { font-size: clamp(1rem, calc(var(--ecran-visible) * 0.0235), 1.25rem); }
+  .simulateur:not(.fini) .saisie input:not([type="checkbox"]), .simulateur:not(.fini) .saisie .bouton-sim { height: clamp(58px, calc(var(--ecran-visible) * 0.092), 76px); min-height: 0; font-size: 1.25rem; }
+  .simulateur:not(.fini) #code-postal { font-size: 2rem; }
+  .simulateur:not(.fini) .question-note { font-size: clamp(0.8125rem, calc(var(--ecran-visible) * 0.018), 0.9375rem); }
+  .simulateur:not(.fini) .etapes .point { width: 10px; height: 10px; border-radius: 5px; }
+  .simulateur:not(.fini) .etapes .point.actuel { width: 34px; }
+}
+
+/* ================================================================================================
+   En-tête : liens des pages. « Prix » reste visible sur téléphone, « Questions » dès la tablette.
+   ================================================================================================ */
+.entete-droite { display: flex; align-items: center; gap: 14px; }
+.entete-lien { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; font-size: 0.9375rem; font-weight: 600; text-decoration-color: transparent; transition: text-decoration-color 160ms ease; }
+.entete-lien:hover, .entete-lien:focus-visible, .entete-lien[aria-current="page"] { text-decoration-color: currentColor; }
+.entete-lien--large { display: none; }
+@media (max-width: 599px) {
+  .entete-interieur { gap: 8px; }
+  .entete-droite { gap: 6px; }
+  .marque { gap: 8px; min-width: 0; }
+  .marque-nom { font-size: 0.75rem; letter-spacing: 0.06em; max-width: 9.5em; }
+}
+@media (max-width: 359px) { .marque-nom { display: none; } }
+@media (min-width: 600px) {
+  .entete-droite { gap: 24px; }
+  .entete-lien--large { display: inline-flex; }
+}
+
+/* ================================================================================================
+   Page Prix : la scène de l'aube et la feuille blanche du questionnaire, puis des bandes calmes.
+   ================================================================================================ */
+.prix-ouverture { position: relative; isolation: isolate; overflow: hidden; background: var(--fond-aube); color: #fff; }
+.prix-ouverture .lignes-masque { position: absolute; inset: 0; z-index: -1; pointer-events: none; color: #ffe2a8; opacity: 0.7;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent); }
+.prix-ouverture-interieur { max-width: var(--largeur); margin: 0 auto; padding: 32px var(--marge) 40px; display: grid; gap: 26px; }
+.prix-intro h1 { max-width: 14ch; font-size: clamp(2.375rem, 1.6rem + 3.6vw, 4.25rem); }
+.prix-intro p { max-width: 34ch; margin-top: 14px; color: rgba(255, 255, 255, 0.9); }
+.prix-intro .prix-intro-bouton { display: none; }
+.releve { padding: 24px 20px 20px; background: var(--blanc); color: var(--nuit); border-radius: var(--rayon-carte); box-shadow: 0 24px 50px -30px rgba(13, 20, 30, 0.6); }
+.releve-titre { font-size: 1.625rem; }
+.releve-modele { margin-top: 6px; color: var(--nuit-2); font-size: 0.9375rem; }
+.releve-lignes { margin: 16px 0 0; padding: 0; list-style: none; }
+.releve-lignes li { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px dashed var(--bord); }
+.releve-montant { font-weight: 600; white-space: nowrap; }
+.releve-total { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding-top: 14px; border-top: 2px solid var(--nuit); }
+.releve-total span { font-weight: 600; }
+.releve-total strong { font: 600 clamp(2.25rem, 1.9rem + 1.8vw, 3rem)/1.05 var(--chiffres); letter-spacing: -0.02em; color: var(--bleu); white-space: nowrap; }
+.releve-source { margin-top: 14px; font-size: 0.8125rem; line-height: 1.45; color: var(--nuit-2); }
+
+.bande { max-width: var(--largeur); margin: 0 auto; padding: 56px var(--marge); }
+.bande h2 { font-size: clamp(2.125rem, 1.6rem + 2.2vw, 3.25rem); }
+.bande-tete p { margin-top: 12px; color: var(--nuit-2); max-width: 46ch; }
+.reste { background: var(--blanc); }
+.reste-outil { margin-top: 24px; }
+.reste-outil .champ-unite input { width: 100%; }
+.reste-lignes { margin: 22px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--trait); }
+.reste-ligne { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: end; padding: 18px 0; border-bottom: 1px solid var(--trait); }
+.reste-profil strong { display: block; font-weight: 600; line-height: 1.25; }
+.reste-profil span { display: inline-flex; align-items: center; gap: 7px; margin-top: 4px; font-size: 0.875rem; color: var(--nuit-2); }
+.reste-profil span::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--couleur); }
+.reste-montant { text-align: right; }
+.reste-montant span { display: block; font-size: 0.75rem; color: var(--nuit-2); }
+.reste-montant strong { font: 600 1.625rem/1.15 var(--chiffres); letter-spacing: -0.02em; white-space: nowrap; }
+.reste-barre { grid-column: 1 / -1; height: 10px; border-radius: 5px; background: color-mix(in oklab, var(--couleur) 34%, white); overflow: hidden; }
+.reste-barre i { display: block; height: 100%; width: var(--l, 100%); background: var(--nuit); border-radius: 5px 0 0 5px; transition: width 520ms var(--courbe); }
+.reste-aide { grid-column: 1 / -1; font-size: 0.9375rem; color: var(--nuit-2); }
+.reste-lignes.attente { opacity: 0.35; }
+.reste-notes { margin: 24px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; color: var(--nuit-2); font-size: 0.9375rem; }
+.reste-notes strong { color: var(--nuit); }
+.reste-suite { display: grid; gap: 14px; margin-top: 28px; padding: 22px 20px; border-radius: var(--rayon-carte); background: var(--bleu-pale); }
+.reste-suite p { font-weight: 600; }
+.reste-source, .filets-source { margin-top: 16px; font-size: 0.8125rem; color: var(--nuit-2); }
+.variables { background: var(--gris); }
+.filets { margin: 22px 0 0; border-top: 1px solid var(--bord); }
+.filets > div { padding: 16px 0; border-bottom: 1px solid var(--trait); }
+.filets dt { font: 400 1.375rem/1.2 var(--titre); }
+.filets dd { margin: 6px 0 0; color: var(--nuit-2); }
+.signer .bande--duo { display: grid; gap: 44px; }
+.signer p { margin-top: 14px; color: var(--nuit-2); }
+.coches { margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.coches li { position: relative; padding-left: 36px; }
+.coches li::before { content: ""; position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%; background: var(--bleu) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
+@media (min-width: 600px) {
+  .reste-suite { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+}
+@media (min-width: 960px) {
+  .prix-ouverture-interieur { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; gap: 72px; padding-top: 72px; padding-bottom: 80px; }
+  .prix-intro .prix-intro-bouton { display: inline-flex; margin-top: 28px; }
+  .releve { padding: 34px 36px 28px; }
+  .bande { padding-top: 96px; padding-bottom: 96px; }
+  .reste .bande { max-width: 920px; }
+  .reste-outil .champ { max-width: 420px; }
+  .reste-ligne { grid-template-columns: minmax(0, 15em) minmax(0, 1fr) auto; align-items: center; gap: 6px 32px; }
+  .reste-profil { grid-column: 1; grid-row: 1 / span 2; }
+  .reste-barre { grid-column: 2; grid-row: 1; }
+  .reste-aide { grid-column: 2; grid-row: 2; }
+  .reste-montant { grid-column: 3; grid-row: 1 / span 2; }
+  .variables .bande--duo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: start; }
+  .variables .section-photo { margin: 0; aspect-ratio: 4 / 5; }
+  .signer .bande--duo { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 72px; }
+}
+
+/* ================================================================================================
+   Questions fréquentes : des filets, un thème par groupe, un « + » qui devient « − ».
+   ================================================================================================ */
+.questions { background: var(--gris); }
+.questions-interieur { max-width: var(--largeur); margin: 0 auto; padding: 56px var(--marge) 64px; }
+.questions h2 { font-size: clamp(2.25rem, 1.7rem + 2.4vw, 3.75rem); }
+.questions-tete p { margin-top: 12px; color: var(--nuit-2); max-width: 34ch; }
+.faq-groupe { margin-top: 36px; }
+.faq-groupe h3 { padding-bottom: 12px; font-size: 1.5rem; color: var(--bleu); border-bottom: 2px solid var(--bleu); }
+.faq-item { border-bottom: 1px solid var(--bord); }
+.faq-item summary { position: relative; display: flex; align-items: center; min-height: 60px; padding: 12px 48px 12px 0; font-weight: 600; line-height: 1.35; cursor: pointer; list-style: none; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::before, .faq-item summary::after { content: ""; position: absolute; right: 8px; top: 50%; width: 16px; height: 2px; margin-top: -1px; border-radius: 1px; background: var(--bleu); transition: transform 260ms var(--courbe); }
+.faq-item summary::after { transform: rotate(90deg); }
+.faq-item[open] summary::after { transform: rotate(0deg); }
+.faq-item summary:hover { color: var(--bleu); }
+.faq-reponse { padding: 0 0 18px; color: var(--nuit-2); max-width: 62ch; }
+.faq-source { margin-top: 10px; font-size: 0.875rem; }
+.faq-source a { display: inline-flex; align-items: center; min-height: 32px; color: var(--bleu); }
+@media (prefers-reduced-motion: no-preference) {
+  :root { interpolate-size: allow-keywords; }
+  .faq-item::details-content { block-size: 0; overflow: hidden; transition: block-size 320ms var(--courbe), content-visibility 320ms allow-discrete; }
+  .faq-item[open]::details-content { block-size: auto; }
+}
+@media (min-width: 960px) {
+  .questions-interieur { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 72px; align-items: start; padding-top: 104px; padding-bottom: 104px; }
+  .questions-tete { position: sticky; top: calc(var(--entete) + 32px); }
+  .faq-groupe:first-child { margin-top: 0; }
+}
+
+/* ---------- Repère de confiance : d'où viennent les montants (notre propre signe, aucun logo de l'État) ---------- */
+.repere { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; text-decoration: none; color: #fff; text-align: left; }
+.repere svg { flex: none; width: 30px; height: 30px; fill: none; stroke: var(--or); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.repere strong { display: block; font-weight: 600; font-size: 0.875rem; line-height: 1.3; }
+.repere span span { display: block; font-size: 0.75rem; line-height: 1.35; color: rgba(255, 255, 255, 0.78); }
+.repere:hover span span, .repere:focus-visible span span { text-decoration: underline; color: #fff; }
+@media (min-width: 600px) { .repere { justify-self: start; justify-content: flex-start; min-width: 380px; } }
+@media (max-width: 959px) and (max-height: 600px) {
+  .ouverture-action { gap: 8px; }
+  .repere { padding-top: 6px; }
+  .repere svg { width: 24px; height: 24px; }
+  .repere span span { display: none; }
+}
+
+/* ---------- Boutons au contour : les renvois vers une autre partie du site ---------- */
+.suite { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.economies-texte p.suite { margin-top: 20px; }
+.bouton-contour { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border: 1.5px solid var(--bleu); border-radius: 999px; color: var(--bleu); font-weight: 600; font-size: 1rem; line-height: 1.25; text-align: center; text-decoration: none; transition: transform 160ms var(--courbe); }
+.bouton-contour::before { content: ""; position: absolute; top: -2px; bottom: -2px; left: 0; width: calc(100% + 90px); z-index: -1; background: var(--bleu); border-radius: 0 72px 72px 0 / 0 50% 50% 0; transform: translate3d(-100%, 0, 0); transition: transform 620ms var(--courbe); }
+.bouton-contour:hover::before, .bouton-contour:focus-visible::before { transform: translate3d(0, 0, 0); }
+.bouton-contour span { transition: color 380ms var(--courbe); }
+.bouton-contour:hover span, .bouton-contour:focus-visible span { color: #fff; }
+.bouton-contour:active { transform: scale(0.98); }
+@media (max-width: 599px) { .suite .bouton-contour { width: 100%; } }
+
+/* ---------- Hiérarchie des titres : Bodoni pour le titre d'une section, Hanken demi-gras pour ses sous-titres.
+   Deux grands titres en Bodoni l'un sous l'autre se disputaient la page. ---------- */
+.guide-panneau h3, .conseiller-conditions h3, .filets dt { font-family: var(--texte); font-weight: 600; letter-spacing: -0.005em; }
+.guide-texte h2 { max-width: 11em; margin-bottom: 18px; }
+.guide-panneau h3 { font-size: clamp(1.3125rem, 1.2rem + 0.5vw, 1.625rem); line-height: 1.25; color: #f6cf8f; }
+.guide-panneau p:not(.guide-n) { margin-top: 8px; font-size: 1.0625rem; line-height: 1.6; text-wrap: pretty; }
+.conseiller-conditions h3 { font-size: 1.25rem; line-height: 1.3; }
+.filets dt { font-size: 1.125rem; line-height: 1.3; }
+@media (min-width: 960px) { .guide-panneau p:not(.guide-n) { font-size: 1.1875rem; } }
+
+/* ---------- Bandeau obligatoire France Rénov' (loi contre les fraudes aux aides publiques).
+   Règles de la charte de l'Anah : visible dans le contenu (pas un bandeau discret en pied de page), texte inchangé,
+   deux liserés noirs à l'intérieur. Les logos officiels s'ajoutent avec l'image du kit de l'Anah. ---------- */
+.bandeau-fr { background: var(--blanc); padding: 24px var(--marge); }
+.bandeau-fr a { display: block; max-width: 700px; margin: 0 auto; }
+.bandeau-fr img { display: block; width: 100%; height: auto; }
+/* Téléphone : le bandeau prend presque toute la largeur pour que son texte reste lisible. */
+@media (max-width: 599px) { .bandeau-fr { padding-left: 8px; padding-right: 8px; } }
+
+/* ---------- Questions : chaque question est un vrai titre (lecture par les moteurs de recherche) ---------- */
+.faq-item summary h4 { margin: 0; font: inherit; letter-spacing: 0; text-wrap: pretty; }
+
+/* Repère sans icône : le texte seul, aligné avec la note du dessus. */
+.repere { text-align: center; }
+@media (min-width: 600px) { .repere { text-align: left; } }
+
+/* ---------- Banderole sans son cadre noir (demande de Leonardo). L'image du kit n'est pas modifiée : le cadre est
+   masqué à l'affichage. Écart avec la charte de l'Anah : retirer la ligne clip-path pour le rétablir. ---------- */
+.bandeau-fr img { clip-path: inset(2.4% 0.65%); }
+
+/* ---------- « Ce qui fait varier le prix » : la nuit de « Après votre estimation », titres en Bodoni ---------- */
+.variables { background: var(--nuit); color: #fff; }
+.variables .filets { border-top-color: rgba(255, 255, 255, 0.22); }
+.variables .filets > div { padding: 28px 0; border-bottom-color: rgba(255, 255, 255, 0.14); }
+.variables .filets dt { font-family: var(--titre); font-weight: 500; font-size: 1.625rem; line-height: 1.2; letter-spacing: -0.005em; color: #f6cf8f; }
+.variables .filets dd { margin-top: 10px; color: rgba(255, 255, 255, 0.8); }
+.variables .filets-source { color: rgba(255, 255, 255, 0.7); }
+
+/* ---------- La photo suit la lecture : elle reste à l'écran pendant que la section défile ---------- */
+.variables .section-photo { position: sticky; top: var(--entete); z-index: 1; height: 34vh; aspect-ratio: auto; margin: 0 calc(-1 * var(--marge)) 28px; border-radius: 0; background: var(--nuit); }
+@media (max-height: 560px) { .variables .section-photo { position: static; } }
+@media (min-width: 960px) {
+  .variables .bande--duo { align-items: start; }
+  .variables .section-photo { top: calc(var(--entete) + 32px); height: min(640px, calc(100vh - var(--entete) - 64px)); margin: 0; border-radius: var(--rayon-carte); }
+  .variables .filets > div { padding: 56px 0; }
+
+  /* Calculateur d'économies : même mise en page qu'avant. Tant qu'il n'affiche pas de résultat, le simulateur
+     descend avec la lecture et reste à hauteur de la photo. Une fois le résultat affiché, il ne bouge plus. */
+  .economies-outil { position: sticky; top: calc(var(--entete) + 32px); align-self: start; }
+  .economies-outil:has(.economies-gain) { position: static; }
+}

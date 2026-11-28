@@ -1,19 +1,31 @@
 # Brancher le formulaire : Google Sheet + emails automatiques
 
-Environ 10 minutes, à faire **une fois**, connecté au compte Google d'Andreas
-(`andreas.miambanzila@gmail.com`). Aucun serveur, aucun abonnement : tout tourne dans son compte Google.
+Environ 10 minutes, à faire **une fois**. Aucun serveur, aucun abonnement : tout tourne dans un compte Google.
+
+## Avec quel compte Google ?
+
+| | Compte d'Andreas | Un autre compte (en attendant son accès) |
+|---|---|---|
+| Notification « Nouveau prospect » | envoyée par Andreas à lui-même (voir étape 6) | arrive chez Andreas comme un email normal, qui sonne |
+| Récapitulatif au prospect | part de l'adresse d'Andreas | part de **votre** adresse, au nom « Andreas — Rénov Conseil » ; les réponses vont à Andreas |
+| Tableau des demandes | dans son Drive | dans **votre** Drive : le partager avec Andreas (bouton « Partager », droit de modification) |
+| Données personnelles | Andreas en est seul gardien | vous les hébergez pour lui : le dire dans `confidentialite.html` (« Qui y a accès ») et le noter entre vous par écrit |
+
+Le script fonctionne sans changement dans les deux cas : les notifications vont à `CONFIG.EMAIL_ANDREAS`.
+Pour passer plus tard sur le compte d'Andreas : refaire les étapes 1 à 5 avec son compte, copier les lignes du
+tableau (garder les colonnes de preuve), puis supprimer le premier déploiement et l'ancien tableau.
 
 Ce que ça fait, à chaque demande envoyée par le site :
 
 | | |
 |---|---|
-| Tableau | une ligne de plus dans l'onglet « Demandes » (date, prénom, téléphone, réponses, estimation, publicité d'origine) |
+| Tableau | une ligne de plus dans l'onglet « Demandes » (date, prénom, téléphone, réponses, estimation, publicité d'origine, texte de la case cochée, date limite pour rappeler) |
 | Andreas | un email « Nouveau prospect : Prénom · 06… · 4 800 € » avec un bouton « Appeler » → notification Gmail sur son téléphone |
-| Prospect | s'il a donné son email : un récapitulatif + la présentation des services, envoyé depuis la boîte d'Andreas (réponse directe possible) |
+| Prospect | s'il a donné son email : un récapitulatif aux couleurs du site, la suite des étapes et la mention France Rénov' (réponse directe possible) |
 
 ## 1. Créer le tableau
 
-1. Sur [sheets.new](https://sheets.new) (compte d'Andreas), nommer le fichier « Demandes — site Andreas Rénov ».
+1. Sur [sheets.new](https://sheets.new) (avec le compte choisi), nommer le fichier « Demandes — site Andreas Rénov ».
 2. Ne rien remplir : l'onglet « Demandes » et ses colonnes se créent tout seuls à la première demande.
 
 > Vous avez déjà le tableau « Untitled » de l'ancien site Lovable ? Utilisez plutôt un nouveau fichier : les
@@ -28,11 +40,11 @@ Ce que ça fait, à chaque demande envoyée par le site :
 ## 3. Autoriser et tester
 
 1. En haut de l'éditeur, choisir la fonction **`testerUneDemande`**, puis **Exécuter**.
-2. Google demande l'autorisation : choisir le compte d'Andreas → « Paramètres avancés » → « Accéder au projet (non sécurisé) »
+2. Google demande l'autorisation : choisir le même compte → « Paramètres avancés » → « Accéder au projet (non sécurisé) »
    → **Autoriser**. (« Non sécurisé » veut seulement dire que Google n'a pas relu ce script ; c'est le vôtre.)
 3. Résultat attendu :
    - une ligne « Test » dans l'onglet « Demandes » ;
-   - deux emails dans la boîte d'Andreas : « Nouveau prospect : Test… » et « Votre simulation d'aides… ».
+   - deux emails dans la boîte d'Andreas (avec le logo en haut) : « Nouveau prospect : Test… » et « Votre simulation d'aides… ».
 4. Supprimer la ligne de test.
 
 ## 4. Publier l'adresse de réception
@@ -70,6 +82,16 @@ toujours pour un message qu'on s'envoie soi-même. **Faire le test de l'étape 5
   impossible à deviner (par exemple `andreas-prospects-7k2q9x`), puis écrire ce même nom dans `NTFY_SUJET` du script
   et redéployer (étape 4, « Nouvelle version »). La notification dit seulement « Nouveau prospect — détails dans
   Gmail » : aucune donnée personnelle ne passe par ntfy.
+
+## La preuve de la demande de rappel (obligatoire)
+
+Depuis le 11 août 2026, appeler quelqu'un pour des travaux d'économies d'énergie sans sa demande est interdit
+(Code de la consommation, article L. 223-1). Un appel qui **répond à sa demande** reste possible s'il est passé dans les
+**5 jours ouvrables** et ne porte que sur ce qu'il a demandé, preuve à l'appui (article R. 223-4). Donc :
+
+- ne jamais effacer les colonnes « Date », « Rappeler au plus tard le » et « Demande de rappel : texte coché » ;
+- garder cette preuve **3 ans**, même quand le reste de la fiche est supprimé ;
+- passé la date limite, ne plus appeler sans une nouvelle demande de la personne.
 
 ## Limites à connaître
 

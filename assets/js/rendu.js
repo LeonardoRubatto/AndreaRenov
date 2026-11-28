@@ -34,31 +34,17 @@
   document.querySelectorAll("[data-site-tel]").forEach(function (el) { el.href = "tel:" + SITE.telephone.international; });
   document.querySelectorAll("[data-site-email]").forEach(function (el) { el.href = "mailto:" + SITE.email; });
 
-  var sourceBareme = document.querySelector("[data-source-bareme]");
-  if (sourceBareme && AIDES) sourceBareme.href = AIDES.source.url;
+  if (AIDES) {
+    document.querySelectorAll("[data-source-bareme]").forEach(function (a) { a.href = AIDES.source.url; });
+    document.querySelectorAll('[data-bareme="repere"]').forEach(function (el) { el.textContent = AIDES.source.repere; });
+  }
 
-  /* Questions fréquentes, avec les montants tirés du barème. */
+  /* Questions fréquentes, avec les montants tirés du barème (mise en forme : faq-html.js). */
   var faq = document.getElementById("faq");
-  if (faq && window.FAQ && AIDES && C) {
-    var pac = AIDES.pompeAChaleurAirEau, cuve = AIDES.deposeCuveFioul;
-    var montants = [pac.bleu, pac.jaune, pac.violet];
-    var jetons = {
-      mprMin: C.euros(Math.min.apply(null, montants)),
-      mprMax: C.euros(Math.max.apply(null, montants)),
-      cuveMax: C.euros(Math.max(cuve.bleu, cuve.jaune, cuve.violet)),
-      plafondDepense: C.euros(AIDES.plafondDepensePAC),
-      franceRenov: AIDES.franceRenov.telephone,
-      panneDu: AIDES.panneHiver.du,
-      panneAu: AIDES.panneHiver.au,
-      ageMin: String(AIDES.ageMinimumLogement),
-    };
-    var remplir = function (t) { return t.replace(/\{(\w+)\}/g, function (m, cle) { return jetons[cle] !== undefined ? jetons[cle] : m; }); };
-    var questions = window.FAQ.map(function (item) {
-      return '<details class="faq-item"><summary>' + echapper(remplir(item.q)) + '</summary><p>' + echapper(remplir(item.r)) + "</p></details>";
-    });
-    faq.innerHTML = questions.slice(0, 3).join("") + (questions.length > 3
-      ? '<details class="faq-complement"><summary>Voir les autres questions</summary>' + questions.slice(3).join("") + "</details>"
-      : "");
+  if (faq && window.FAQ && window.FAQHTML && AIDES && C) {
+    faq.innerHTML = window.FAQHTML.html(window.FAQ, window.FAQHTML.jetons(AIDES, SITE, C));
+    // Un lien « #questions » doit arriver au bon endroit une fois les questions affichées.
+    if (location.hash === "#questions") requestAnimationFrame(function () { document.getElementById("questions").scrollIntoView(); });
   }
 
   /* Mois des prix de l'énergie (calculateur d'économies). */
@@ -82,7 +68,8 @@
           '<p><a href="tel:' + echapper(SITE.telephone.international) + '">' + echapper(SITE.telephone.affiche) + "</a></p>" +
           '<p><a href="mailto:' + echapper(SITE.email) + '">' + echapper(SITE.email) + "</a></p>" +
         "</div>" +
-        '<nav class="pied-liens" aria-label="Informations légales">' +
+        '<nav class="pied-liens" aria-label="Autres pages">' +
+          '<a href="prix.html">Prix d’une pompe à chaleur</a>' +
           '<a href="mentions-legales.html">Mentions légales</a>' +
           '<a href="confidentialite.html">Confidentialité</a>' +
           '<button type="button" class="lien" data-consentement-ouvrir>Gérer les cookies</button>' +

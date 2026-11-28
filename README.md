@@ -12,9 +12,11 @@ GitHub Pages, Netlify, OVH…). Les demandes partent vers un Google Sheet via Go
 
 | Je veux changer… | Fichier | Ensuite |
 |---|---|---|
-| Les montants ou plafonds des aides (nouvelle loi, nouvelle année) | `contenu/aides.js` | changer `verifieLe`, lancer les tests |
+| Les montants ou plafonds des aides (nouvelle loi, nouvelle année) | `contenu/aides.js` | changer `verifieLe`, `node design/tools/faq.mjs`, lancer les tests |
 | L'accroche, la photo ou l'encart du haut selon la saison | `contenu/saison.js` | rien |
 | Les prix de l'énergie (calculateur d'économies) | `contenu/energie.js` | changer `verifieLe` |
+| Le prix moyen d'une pompe à chaleur (page Prix) | `contenu/prix.js` | changer `verifieLe`, lancer les tests |
+| Les questions fréquentes | `contenu/faq.js` | citer le texte officiel dans `source`, puis `node design/tools/faq.mjs` |
 | Le dégradé derrière le questionnaire (`aube`, `lumiere`, `miel`) | `contenu/saison.js`, réglage `fond` | aperçu : `index.html?fond=miel` (et `?saison=ete`) |
 | Téléphone, email, domaine | `node design/tools/coordonnees.mjs --email … --domaine … --telephone …` | redéployer le script Google (voir `backend/INSTALLATION.md`, étape 4) |
 | SIRET, nom de l'éditeur, adresse, hébergeur, zone, pixel Meta, délai de rappel | `contenu/site.js` | rien |
@@ -62,6 +64,7 @@ Tout le reste (simulateur, calculs, photos, polices) fonctionne sans connexion, 
 
 ```
 index.html                  page principale : ouverture, simulateur, accompagnement, étapes, économies
+prix.html                   prix moyen (ADEME) et reste à payer selon le montant du devis
 contact.html                page Contact (appel, email, estimation)
 mentions-legales.html       éditeur, hébergeur, activité, « ce site n'est pas un site de l'État »
 confidentialite.html        données recueillies, durée, droits, pixel Meta
@@ -70,6 +73,8 @@ assets/css/site.css         la feuille de style
 assets/js/calcul.js         règles du simulateur (fonctions pures, testées)
 assets/js/simulateur.js     questions, devis, résultat, envoi de la demande
 assets/js/economies.js      calculateur d'économies
+assets/js/page-prix.js      relevé du prix moyen et reste à payer
+assets/js/faq-html.js       mise en forme des questions fréquentes (page et outil)
 assets/js/rendu.js          remplit les coordonnées et le pied de page depuis contenu/
 assets/js/mesure.js         consentement + pixel Meta + origine UTM
 assets/js/saison.js         applique la saison (texte, photo, dégradé)

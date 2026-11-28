@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Prix d'une pompe à chaleur air/eau et reste à payer | Andreas Rénov Conseil</title>
+  <meta name="description" content="Le prix moyen d'une pompe à chaleur air/eau posée d'après l'ADEME, et ce qu'il reste à payer après MaPrimeRénov' selon vos revenus. Tapez le montant de votre devis.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://andreasrenov.fr/prix.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Combien coûte une pompe à chaleur air/eau, aides déduites ?">
+  <meta property="og:url" content="https://andreasrenov.fr/prix.html">
+  <meta property="og:image" content="https://andreasrenov.fr/assets/img/partage.jpg">
+  <link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="contenu/site.js"></script>
+  <script src="contenu/aides.js" defer></script>
+  <script src="contenu/prix.js" defer></script>
+  <script src="assets/js/calcul.js" defer></script>
+  <script src="assets/js/rendu.js" defer></script>
+  <script src="assets/js/mesure.js" defer></script>
+  <script src="assets/js/page-prix.js" defer></script>
+  <script src="assets/js/lignes.js" defer></script>
+  <script src="assets/js/mouvement.js" defer></script>
+</head>
+<body class="page-prix">
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="entete-interieur">
+      <a class="marque" href="index.html" aria-label="Andreas Rénov Conseil, accueil">
+        <img class="marque-logo" src="assets/img/logo/arc-mono-bleu-64.png" srcset="assets/img/logo/arc-mono-bleu-64.png 1x, assets/img/logo/arc-mono-bleu-128.png 2x" width="124" height="64" alt="">
+        <span class="marque-nom">Andreas Rénov Conseil</span>
+      </a>
+      <nav class="entete-droite" aria-label="Pages du site">
+        <a class="entete-lien" href="prix.html" aria-current="page">Prix</a>
+        <a class="entete-lien entete-lien--large" href="index.html#questions">Questions</a>
+        <a class="entete-contact" href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <!-- Même scène que le questionnaire : le ciel de l'aube et une feuille blanche posée dessus. -->
+    <section class="prix-ouverture" aria-labelledby="titre-prix" data-lignes-air data-lignes-nombre="24" data-lignes-vitesse="0.4" data-lignes-angle="-6">
+      <div class="lignes-masque" aria-hidden="true"><canvas></canvas></div>
+      <div class="prix-ouverture-interieur">
+        <div class="prix-intro">
+          <h1 id="titre-prix">Combien coûte une pompe à chaleur air/eau&nbsp;?</h1>
+          <p>Le prix moyen, d’après l’ADEME. Puis ce qu’il reste à payer après les aides, avec le montant de votre devis.</p>
+          <a class="bouton-sim prix-intro-bouton" href="#reste"><span>Calculer mon reste à payer</span></a>
+        </div>
+        <div class="releve" id="releve">
+          <h2 class="releve-titre">Prix moyen, pose comprise</h2>
+          <p class="releve-modele">Pompe à chaleur air/eau de <span data-prix="puissance"></span></p>
+          <ol class="releve-lignes" data-prix="lignes"></ol>
+          <p class="releve-total"><span>Total toutes taxes</span><strong data-prix="total">—</strong></p>
+          <p class="releve-source"><a data-prix="source" target="_blank" rel="noopener"></a><span data-prix="releve"></span></p>
+          <noscript><p>Activez JavaScript pour afficher les prix.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bandeau officiel obligatoire (kit de l'Anah) : image à ne pas retoucher ni recadrer. -->
+    <aside class="bandeau-fr" aria-label="Information du service public France Rénov’">
+      <a href="https://france-renov.gouv.fr/servicepublic" target="_blank" rel="noopener">
+        <img src="assets/img/france-renov/bandeau-701.png" srcset="assets/img/france-renov/bandeau-701.png 701w, assets/img/france-renov/bandeau-1401.png 1401w" sizes="(min-width: 760px) 700px, 100vw" width="1401" height="301" decoding="async" alt="République française, France Rénov’. Avant de vous engager, le service public vous informe gratuitement pour préparer et sécuriser votre projet : france-renov.gouv.fr">
+      </a>
+    </aside>
+
+    <section class="reste" id="reste" aria-labelledby="titre-reste">
+      <div class="bande">
+        <div class="bande-tete">
+          <h2 id="titre-reste">Après les aides, combien reste-t-il&nbsp;?</h2>
+          <p>La moyenne est déjà inscrite. Vous avez un devis&nbsp;? Tapez son montant.</p>
+        </div>
+        <form class="reste-outil" id="reste-form" novalidate>
+          <div class="champ">
+            <label for="montant-devis">Montant du devis, toutes taxes</label>
+            <div class="champ-unite">
+              <input id="montant-devis" name="montant" inputmode="numeric" autocomplete="off" aria-describedby="montant-erreur">
+              <span aria-hidden="true">€</span>
+            </div>
+            <p class="erreur-champ" id="montant-erreur" hidden></p>
+          </div>
+          <ul class="reste-lignes" data-prix="profils" aria-live="polite"></ul>
+        </form>
+        <ul class="reste-notes">
+          <li><strong>La prime énergie CEE s’ajoute</strong> et fait encore baisser ce reste. Son montant dépend du fournisseur d’énergie&nbsp;: nous ne l’inventons pas. Acceptez son offre avant de signer le devis.</li>
+          <li data-prix="cuve"></li>
+          <li data-prix="plafond"></li>
+          <li>Le reste à payer peut être financé par un éco-prêt à taux zéro, ouvert sans conditions de ressources.</li>
+        </ul>
+        <div class="reste-suite">
+          <p>Vous ne connaissez pas votre profil de revenus&nbsp;? Six questions suffisent.</p>
+          <a class="bouton-sim" href="index.html#simulateur"><span>Trouver mon profil</span></a>
+        </div>
+        <p class="reste-source"><a data-prix="bareme" target="_blank" rel="noopener"></a></p>
+      </div>
+    </section>
+
+    <section class="variables" aria-labelledby="titre-variables">
+      <div class="bande bande--duo">
+        <figure class="section-photo" data-enter="rise">
+          <picture>
+            <source type="image/avif" srcset="assets/img/pac-brique-640.avif 640w, assets/img/pac-brique-960.avif 960w, assets/img/pac-brique-1280.avif 1280w" sizes="(min-width: 960px) 40vw, 100vw">
+            <source type="image/webp" srcset="assets/img/pac-brique-640.webp 640w, assets/img/pac-brique-960.webp 960w, assets/img/pac-brique-1280.webp 1280w" sizes="(min-width: 960px) 40vw, 100vw">
+            <img src="assets/img/pac-brique-960.jpg" width="1280" height="853" loading="lazy" decoding="async" alt="Pompe à chaleur air/eau installée dans le jardin d’une maison en brique.">
+          </picture>
+        </figure>
+        <div>
+          <h2 id="titre-variables">Ce qui fait varier le prix</h2>
+          <dl class="filets">
+            <div><dt>La puissance</dt><dd>Un bilan thermique, normalement proposé par l’installateur, la détermine. Trop puissante, la pompe consomme plus que nécessaire et s’use plus vite.</dd></div>
+            <div><dt>Vos radiateurs</dt><dd>Avec un chauffage central au gaz ou au fioul, ils peuvent rester s’ils sont assez grands. Sans circuit d’eau, il faut le créer, et le coût monte nettement.</dd></div>
+            <div><dt>L’eau chaude</dt><dd>Quand la pompe chauffe aussi l’eau, elle est souvent installée avec un ballon de 180 à 200 litres, pour un foyer jusqu’à 4 ou 5 personnes.</dd></div>
+            <div><dt>L’isolation</dt><dd>Une maison mieux isolée demande une pompe moins puissante. Quand c’est possible, mieux vaut isoler avant.</dd></div>
+          </dl>
+          <p class="filets-source"><a data-prix="source-courte" target="_blank" rel="noopener"></a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="signer" aria-labelledby="titre-signer">
+      <div class="bande bande--duo bande--texte">
+        <div>
+          <h2 id="titre-signer">Avant de signer un devis</h2>
+          <ul class="coches">
+            <li>L’installateur est certifié RGE et visite la maison avant d’établir le devis.</li>
+            <li>L’offre de prime CEE d’un fournisseur d’énergie est acceptée avant de signer.</li>
+            <li>Le dossier MaPrimeRénov’ part avant les travaux. Attendre la réponse est conseillé.</li>
+            <li>La TVA à taux réduit figure sur le devis.</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Et ensuite&nbsp;?</h2>
+          <p>L’entretien par un professionnel est obligatoire tous les 2 ans. Au-delà de 2&nbsp;kg de fluide frigorigène, un contrôle d’étanchéité s’ajoute chaque année.</p>
+          <div class="suite">
+            <a class="bouton-contour" href="index.html#economies"><span>Comparer avec ma facture</span></a>
+            <a class="bouton-contour" href="index.html#questions"><span>Lire les questions fréquentes</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="relance" aria-label="Accès à la simulation">
+      <div class="relance-contenu">
+        <h2 data-site="relanceTitre"></h2>
+        <a class="bouton-hero" href="index.html#simulateur">
+          <span class="bouton-hero-texte">Estimer mes aides</span>
+          <span class="bouton-hero-fleche" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div class="consentement" id="consentement" role="region" aria-labelledby="consentement-texte" hidden>
+    <p id="consentement-texte">Puis-je mesurer, avec le pixel Meta, si mes publicités vous ont amené ici&nbsp;? <a href="confidentialite.html#mesure">En savoir plus</a></p>
+    <div class="consentement-choix">
+      <button type="button" class="consentement-bouton" data-consentement="non">Refuser</button>
+      <button type="button" class="consentement-bouton" data-consentement="oui">Accepter</button>
+    </div>
+  </div>
+  <footer class="pied" data-rendu="pied"></footer>
+</body>
+</html>

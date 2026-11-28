@@ -9,6 +9,7 @@
 
 # Le site
 !/index.html
+!/prix.html
 !/contact.html
 !/mentions-legales.html
 !/confidentialite.html
@@ -20,7 +21,6 @@
 !/apple-touch-icon.png
 !/assets/
 !/contenu/
-/contenu/faq.js
 
 # Formulaire (Google Apps Script) et tests de calcul des aides
 !/backend/
