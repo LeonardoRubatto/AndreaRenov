@@ -64,7 +64,7 @@ Tout le reste (simulateur, calculs, photos, polices) fonctionne sans connexion, 
 
 ```
 index.html                  page principale : ouverture, simulateur, accompagnement, étapes, économies
-prix.html                   prix moyen (ADEME) et reste à payer selon le montant du devis
+prix.html                   (masquée pour l'instant, voir la fin de site.css) prix moyen (ADEME) et reste à payer selon le montant du devis
 contact.html                page Contact (appel, email, estimation)
 mentions-legales.html       éditeur, hébergeur, activité, « ce site n'est pas un site de l'État »
 confidentialite.html        données recueillies, durée, droits, pixel Meta

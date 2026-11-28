@@ -16,6 +16,11 @@ SOURCES = {
     "pac-facade": ("pac-facade-blanche-clean.jpg", None),
     "pac-brique": ("pac-maison-brique-clean.jpg", None),
     "cheminee": ("cheminee-aube.jpg", (0, 1900, 2400, 3500)),
+    "maison-lierre": ("maison-lierre.jpg", None),  # accueil d'été
+    "maison-lierre-portrait": ("maison-lierre.jpg", (933, 0, 2266, 2133)),
+    # Non choisie, gardée au cas où (voir photos-sources/PHOTOS-NON-CHOISIES.md) :
+    # "maison-volets": ("maison-volets-bleus-non-choisie.jpg", None),
+    # "maison-volets-portrait": ("maison-volets-bleus-non-choisie.jpg", (300, 0, 1633, 2133)),
     # Recadrages verticaux pour l'ouverture plein écran sur téléphone.
     "cheminee-portrait": ("cheminee-aube.jpg", (0, 400, 1800, 3600)),
     "pac-facade-portrait": ("pac-facade-blanche-clean.jpg", (860, 0, 1860, 1600)),

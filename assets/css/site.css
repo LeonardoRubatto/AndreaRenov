@@ -877,3 +877,10 @@ html { scroll-padding-top: calc(var(--entete) + var(--haut) + 12px); }
   .economies-outil { position: sticky; top: calc(var(--entete) + 32px); align-self: start; }
   .economies-outil:has(.economies-gain) { position: static; }
 }
+
+/* ================================================================================================
+   PAGE PRIX MASQUÉE (demande de Leonardo, 28/11/2026). La page prix.html est conservée.
+   Pour la réafficher : 1. supprimer ce bloc ; 2. retirer la balise « robots » de prix.html ;
+   3. remettre la ligne prix.html dans sitemap.xml.
+   ================================================================================================ */
+a[href="prix.html"], .suite:has(> a[href="prix.html"]:only-child) { display: none !important; }

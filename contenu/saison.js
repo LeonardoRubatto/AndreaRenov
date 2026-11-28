@@ -1,7 +1,7 @@
 /* ==========================================================================
    SAISON — accroche, photo plein écran et encart du haut de page.
    active: "auto" choisit selon le mois (moisHiver ci-dessous) ; "hiver" ou "ete" force une saison.
-   Photos disponibles (assets/img/) : "cheminee", "pac-brique", "pac-facade"
+   Photos disponibles (assets/img/) : "maison-lierre", "cheminee", "pac-brique", "pac-facade"
    (chacune existe en version verticale « -portrait » pour les téléphones, générée par design/tools/images.py).
    fond : dégradé derrière le questionnaire : "aube" (nuit bleue vers miel), "lumiere" (clair) ou "miel".
    Pour une nouvelle campagne : copier un bloc, le renommer, et mettre son nom dans `active`.
@@ -24,12 +24,14 @@ window.SAISON = {
   },
 
   ete: {
-    titre: "Préparez l’hiver : quelles aides pour une pompe à chaleur ?",
+    titre: "Préparez l’hiver : quelles aides pour une pompe à chaleur ?",
     sousTitre: "Une estimation claire, en six questions.",
-    photo: "pac-brique",
-    photoAlt: "Pompe à chaleur air/eau dans le jardin d’une maison en brique, en fin d’après-midi.",
-    photoPosition: "50% 45%",
-    photoPositionMobile: "45% 40%",
+    // Choisie le 28/11/2026. Ancienne photo : "pac-brique". Autre essai non retenu, gardé au cas où : la maison aux
+    // volets bleus (design/photos-sources/PHOTOS-NON-CHOISIES.md).
+    photo: "maison-lierre",
+    photoAlt: "Maison ancienne couverte de lierre, au fond d’un jardin aux haies taillées, un après-midi d’été.",
+    photoPosition: "50% 50%",
+    photoPositionMobile: "50% 50%",
     photoLegende: "",
     encart: null,
     fond: "aube",

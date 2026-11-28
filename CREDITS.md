@@ -7,6 +7,8 @@
 | `assets/img/pac-facade-*` | https://unsplash.com/photos/-nbWCvUiFJA | alpha innotec | logo du fabricant retiré de l'appareil (aucune marque visible) |
 | `assets/img/pac-brique-*` | https://unsplash.com/photos/4VCm8l6wLQY | alpha innotec | logo du fabricant retiré de l'appareil (aucune marque visible) |
 | `assets/img/cheminee-*` | https://unsplash.com/photos/mk9kC-klh5o | Julian Hochgesang | recadrage 3:2 |
+| `assets/img/maison-lierre-*` | https://unsplash.com/photos/gyS8rGqFXO8 | Vincent Yap | recadrage vertical pour téléphone |
+| `design/photos-sources/maison-volets-bleus-non-choisie.jpg` (non utilisée) | https://unsplash.com/photos/QAFgjcZz-fI | Camille La Brequa | aucune |
 
 Sources pleine résolution et version retouchée : `design/photos-sources/`. Génération des formats : `design/tools/images.py`.
 
