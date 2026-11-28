@@ -1,0 +1,50 @@
+# Dépôt PUBLIC : liste blanche. Tout est ignoré, sauf ce qui est autorisé ci-dessous.
+# Restent sur l'ordinateur : consignes d'IA (CLAUDE.md, AGENTS.md, .claude/), notes de travail (requests.md),
+# plan et planches de design, captures de test, archives de l'ancien site et tout fichier .env.
+/*
+
+!/.gitignore
+!/README.md
+!/CREDITS.md
+
+# Le site
+!/index.html
+!/contact.html
+!/mentions-legales.html
+!/confidentialite.html
+!/robots.txt
+!/sitemap.xml
+!/favicon.ico
+!/favicon-32.png
+!/favicon-192.png
+!/apple-touch-icon.png
+!/assets/
+!/contenu/
+/contenu/faq.js
+
+# Formulaire (Google Apps Script) et tests de calcul des aides
+!/backend/
+!/tests/
+/tests/*
+!/tests/simulateur.test.mjs
+
+# Outils de mise à jour et sources dont ils ont besoin
+!/design/
+/design/*
+!/design/tools/
+!/design/photos-sources/
+/design/photos-sources/*
+!/design/photos-sources/pac-facade-blanche-clean.jpg
+!/design/photos-sources/pac-maison-brique-clean.jpg
+!/design/photos-sources/cheminee-aube.jpg
+!/design/logo-source/
+/design/logo-source/*
+!/design/logo-source/arc-logo-original.png
+
+# Jamais, nulle part
+.env
+.env.*
+__pycache__/
+node_modules/
+.DS_Store
+Thumbs.db

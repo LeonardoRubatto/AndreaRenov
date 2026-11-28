@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aides pompe à chaleur 2026 : votre estimation en 1 minute | Andreas Rénov Conseil</title>
+  <meta name="description" content="Remplacez votre chaudière gaz ou fioul par une pompe à chaleur. Calculez vos aides MaPrimeRénov' 2026 avec le barème officiel, gratuitement et sans engagement.">
+  <meta name="theme-color" content="#fbf6ec">
+  <link rel="canonical" href="https://andreasrenov.fr/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Andreas Rénov Conseil">
+  <meta property="og:title" content="Combien d'aides pour remplacer votre chaudière par une pompe à chaleur ?">
+  <meta property="og:description" content="Six questions, le barème officiel MaPrimeRénov' 2026 et le calcul sous vos yeux. Gratuit, sans engagement.">
+  <meta property="og:url" content="https://andreasrenov.fr/">
+  <meta property="og:image" content="https://andreasrenov.fr/assets/img/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/ecran.js"></script>
+  <script src="contenu/site.js"></script>
+  <script src="contenu/saison.js"></script>
+  <script src="contenu/aides.js" defer></script>
+  <script src="contenu/energie.js" defer></script>
+  <script src="assets/js/calcul.js" defer></script>
+  <script src="assets/js/rendu.js" defer></script>
+  <script src="assets/js/mesure.js" defer></script>
+  <script src="assets/js/simulateur.js" defer></script>
+  <script src="assets/js/economies.js" defer></script>
+  <script src="assets/js/mouvement.js" defer></script>
+  <script src="assets/js/lignes.js" defer></script>
+  <script src="assets/js/entete.js" defer></script>
+  <script src="assets/js/guide.js" defer></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ProfessionalService","name":"Andreas Rénov Conseil","description":"Conseiller indépendant en rénovation énergétique : estimation des aides MaPrimeRénov' et accompagnement pour remplacer une chaudière par une pompe à chaleur.","url":"https://andreasrenov.fr/","areaServed":"FR","priceRange":"Gratuit"}
+  </script>
+</head>
+<body class="accueil">
+  <a class="evitement" href="#simulateur">Aller au simulateur</a>
+
+  <header class="entete">
+    <div class="entete-interieur">
+      <a class="marque" href="index.html" aria-label="Andreas Rénov Conseil, accueil">
+        <img class="marque-logo" src="assets/img/logo/arc-mono-bleu-64.png" srcset="assets/img/logo/arc-mono-bleu-64.png 1x, assets/img/logo/arc-mono-bleu-128.png 2x" width="124" height="64" alt="">
+        <span class="marque-nom">Andreas Rénov Conseil</span>
+      </a>
+      <nav class="entete-nav" aria-label="Sur cette page">
+      </nav>
+      <a class="entete-contact" href="contact.html">Contact</a>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <div class="plateau">
+      <section class="ouverture" aria-labelledby="titre-page">
+        <picture class="ouverture-photo">
+          <source type="image/avif" data-photo="avif-portrait" media="(max-width: 759px)">
+          <source type="image/webp" data-photo="webp-portrait" media="(max-width: 759px)">
+          <source type="image/avif" data-photo="avif">
+          <source type="image/webp" data-photo="webp">
+          <img data-photo="jpg" width="1920" height="1280" alt="" fetchpriority="high" decoding="async">
+        </picture>
+        <div class="ouverture-lueur" aria-hidden="true"></div>
+        <div class="ouverture-contenu">
+          <h1 id="titre-page" class="ouverture-titre" data-saison="titre">Quelles aides pour votre pompe à chaleur&nbsp;?</h1>
+          <p class="ouverture-sous-titre" data-saison="sousTitre"></p>
+          <div class="ouverture-action">
+            <a class="bouton-hero" href="#simulateur" data-ouvrir-simulation aria-controls="simulateur">
+              <span class="bouton-hero-texte">Estimer mes aides</span>
+              <span class="bouton-hero-fleche" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+            </a>
+            <p class="ouverture-note" data-site="simulationNote"></p>
+          </div>
+        </div>
+        <p class="ouverture-legende" data-saison="photoLegende"></p>
+      </section>
+      <script src="assets/js/saison.js"></script>
+
+      <!-- 2. Simulateur : carte de questions + devis d'aides qui se remplit. -->
+      <section class="simulateur" id="simulateur" aria-labelledby="titre-simulateur" data-lignes-air data-lignes-nombre="30" data-lignes-vitesse="0.45" data-lignes-angle="-6">
+        <div class="lignes-masque" aria-hidden="true"><canvas></canvas></div>
+        <div class="simulateur-interieur">
+          <h2 class="sr" id="titre-simulateur">Estimation des aides</h2>
+
+          <div class="carte-sim">
+            <div class="sim-etape" id="sim-etape">
+              <noscript><p class="sim-sans-js">Activez JavaScript pour utiliser le simulateur.</p></noscript>
+            </div>
+            <p class="simulateur-note">
+              <span>Gratuit, sans coordonnées</span>
+              <a data-source-bareme target="_blank" rel="noopener">Barème de l’Anah</a>
+            </p>
+          </div>
+
+          <aside class="ticket" id="ticket" aria-labelledby="ticket-titre">
+            <button class="ticket-tete" type="button" aria-expanded="false" aria-controls="ticket-corps">
+              <span class="ticket-titre" id="ticket-titre">Détail de l’estimation</span>
+              <span class="ticket-derniere" data-ticket="derniere"></span>
+              <span class="ticket-total-court" data-ticket="total-court"></span>
+              <svg class="ticket-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
+            </button>
+            <div class="ticket-corps" id="ticket-corps">
+              <p class="ticket-date"><span data-ticket="date"></span><span data-ticket="avancee"></span></p>
+              <ol class="ticket-lignes" data-ticket="reponses"></ol>
+              <ul class="ticket-lignes ticket-montants" data-ticket="montants" hidden></ul>
+              <div class="ticket-total">
+                <span>Total estimé</span>
+                <output class="ticket-total-valeur" data-ticket="total" aria-live="off">—</output>
+              </div>
+              <p class="ticket-source"><a data-ticket="source" target="_blank" rel="noopener"></a></p>
+            </div>
+          </aside>
+
+          <div class="carte-contact sim-contact" id="sim-contact" hidden></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Le conseiller et les étapes de l'accompagnement. -->
+    <section class="conseiller" id="conseiller" aria-labelledby="titre-conseiller">
+      <div class="conseiller-interieur">
+        <figure class="section-photo" data-enter="rise">
+          <picture>
+            <source type="image/avif" srcset="assets/img/pac-brique-640.avif 640w, assets/img/pac-brique-960.avif 960w, assets/img/pac-brique-1280.avif 1280w" sizes="(min-width: 960px) 40vw, 100vw">
+            <source type="image/webp" srcset="assets/img/pac-brique-640.webp 640w, assets/img/pac-brique-960.webp 960w, assets/img/pac-brique-1280.webp 1280w" sizes="(min-width: 960px) 40vw, 100vw">
+            <img src="assets/img/pac-brique-960.jpg" srcset="assets/img/pac-brique-640.jpg 640w, assets/img/pac-brique-960.jpg 960w, assets/img/pac-brique-1280.jpg 1280w" sizes="(min-width: 960px) 40vw, 100vw" width="1280" height="853" loading="lazy" decoding="async" alt="Pompe à chaleur air/eau installée dans le jardin d’une maison en brique.">
+          </picture>
+        </figure>
+        <div class="conseiller-texte">
+          <h2 id="titre-conseiller" data-site="conseillerTitre" data-enter="rise">Un accompagnement indépendant</h2>
+          <p data-site="conseillerDescription"></p>
+        </div>
+        <div class="conseiller-conditions">
+          <h3 data-site="conseillerCout"></h3>
+          <p data-site="conseillerRemuneration"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Le déroulé. -->
+    <!-- 4. Après l'estimation : examples/guided-steps — la section reste en place, le défilement fait avancer les étapes. -->
+    <section class="deroule guide" id="deroule" data-guide aria-labelledby="titre-deroule" style="--steps:3">
+      <div class="guide-piste"><div class="guide-scene">
+        <div class="guide-texte">
+          <h2 id="titre-deroule" data-site="derouleTitre">Après votre estimation</h2>
+          <div class="guide-panneaux">
+            <article class="guide-panneau" data-etape="0">
+              <p class="guide-n">Étape 1</p>
+              <h3>Un appel, si vous le souhaitez</h3>
+              <p data-site="conseillerEtapeAppel">Sous 24 h ouvrées, le conseiller vérifie avec vous vos aides et votre installation.</p>
+            </article>
+            <article class="guide-panneau" data-etape="1">
+              <p class="guide-n">Étape 2</p>
+              <h3>Une visite technique, gratuite</h3>
+              <p>Un installateur certifié RGE vient voir la maison et la chaudière. Vous recevez un devis détaillé, aides déduites.</p>
+            </article>
+            <article class="guide-panneau" data-etape="2">
+              <p class="guide-n">Étape 3</p>
+              <h3>Les travaux, puis les aides</h3>
+              <p>Les dossiers d’aides partent avant les travaux. Viennent la pose, la mise en service, puis le versement. Le conseiller suit le projet jusqu’au bout.</p>
+            </article>
+          </div>
+        </div>
+        <div class="guide-visuels" aria-hidden="true">
+          <div class="guide-visuel" data-etape="0">
+            <picture><source type="image/avif" srcset="assets/img/cheminee-640.avif 640w, assets/img/cheminee-960.avif 960w, assets/img/cheminee-1280.avif 1280w" sizes="(min-width: 960px) 46vw, 100vw"><source type="image/webp" srcset="assets/img/cheminee-640.webp 640w, assets/img/cheminee-960.webp 960w, assets/img/cheminee-1280.webp 1280w" sizes="(min-width: 960px) 46vw, 100vw"><img src="assets/img/cheminee-960.jpg" srcset="assets/img/cheminee-640.jpg 640w, assets/img/cheminee-960.jpg 960w, assets/img/cheminee-1280.jpg 1280w" sizes="(min-width: 960px) 46vw, 100vw" width="1280" height="853" loading="lazy" decoding="async" alt=""></picture>
+            <div class="guide-appel">
+              <span class="guide-appel-icone"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>
+              <span><strong>Andreas Rénov Conseil</strong><span>Vérification de vos aides · 10 min</span></span>
+            </div>
+          </div>
+          <div class="guide-visuel" data-etape="1">
+            <picture><source type="image/avif" srcset="assets/img/pac-facade-640.avif 640w, assets/img/pac-facade-960.avif 960w, assets/img/pac-facade-1280.avif 1280w" sizes="(min-width: 960px) 46vw, 100vw"><source type="image/webp" srcset="assets/img/pac-facade-640.webp 640w, assets/img/pac-facade-960.webp 960w, assets/img/pac-facade-1280.webp 1280w" sizes="(min-width: 960px) 46vw, 100vw"><img src="assets/img/pac-facade-960.jpg" srcset="assets/img/pac-facade-640.jpg 640w, assets/img/pac-facade-960.jpg 960w, assets/img/pac-facade-1280.jpg 1280w" sizes="(min-width: 960px) 46vw, 100vw" width="1280" height="853" loading="lazy" decoding="async" alt=""></picture>
+            <p class="guide-etiquette">Visite technique · gratuite</p>
+          </div>
+          <div class="guide-visuel" data-etape="2">
+            <picture><source type="image/avif" srcset="assets/img/pac-brique-640.avif 640w, assets/img/pac-brique-960.avif 960w, assets/img/pac-brique-1280.avif 1280w" sizes="(min-width: 960px) 46vw, 100vw"><source type="image/webp" srcset="assets/img/pac-brique-640.webp 640w, assets/img/pac-brique-960.webp 960w, assets/img/pac-brique-1280.webp 1280w" sizes="(min-width: 960px) 46vw, 100vw"><img src="assets/img/pac-brique-960.jpg" srcset="assets/img/pac-brique-640.jpg 640w, assets/img/pac-brique-960.jpg 960w, assets/img/pac-brique-1280.jpg 1280w" sizes="(min-width: 960px) 46vw, 100vw" width="1280" height="853" loading="lazy" decoding="async" alt=""></picture>
+            <div class="guide-recu"><span>MaPrimeRénov’</span><strong>versée</strong><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 3. Économies sur la facture. -->
+    <section class="economies" id="economies" aria-labelledby="titre-economies">
+      <div class="economies-interieur">
+        <div class="economies-texte" data-enter="rise">
+          <h2 id="titre-economies">Et sur la facture&nbsp;?</h2>
+          <p>Une pompe à chaleur air/eau produit 2,5 à 3 fois plus de chaleur qu'elle ne consomme d'électricité. Indiquez ce que vous payez par an pour vous chauffer.</p>
+          <figure class="section-photo" data-enter="rise">
+          <picture>
+            <source type="image/avif" srcset="assets/img/pac-facade-640.avif 640w, assets/img/pac-facade-960.avif 960w, assets/img/pac-facade-1280.avif 1280w" sizes="(min-width: 960px) 38vw, 100vw">
+            <source type="image/webp" srcset="assets/img/pac-facade-640.webp 640w, assets/img/pac-facade-960.webp 960w, assets/img/pac-facade-1280.webp 1280w" sizes="(min-width: 960px) 38vw, 100vw">
+            <img src="assets/img/pac-facade-960.jpg" srcset="assets/img/pac-facade-640.jpg 640w, assets/img/pac-facade-960.jpg 960w, assets/img/pac-facade-1280.jpg 1280w" sizes="(min-width: 960px) 38vw, 100vw" width="1280" height="853" loading="lazy" decoding="async" alt="Unité extérieure d’une pompe à chaleur contre une façade blanche.">
+          </picture>
+          </figure>
+        </div>
+        <div class="economies-outil">
+          <form class="economies-calcul" id="economies-form" novalidate>
+          <div class="bascule" role="group" aria-label="Votre chauffage">
+            <button type="button" class="bascule-choix" data-energie-choix="gaz" aria-pressed="true">Gaz</button>
+            <button type="button" class="bascule-choix" data-energie-choix="fioul" aria-pressed="false">Fioul</button>
+          </div>
+          <div class="champ">
+            <label for="facture">Votre facture de chauffage par an</label>
+            <div class="champ-unite">
+              <input id="facture" name="facture" inputmode="numeric" autocomplete="off" placeholder="1 800" aria-describedby="facture-aide">
+              <span aria-hidden="true">€ / an</span>
+            </div>
+            <p class="champ-aide" id="facture-aide">Sur votre dernière facture annuelle ou votre espace client.</p>
+          </div>
+          <div class="economies-resultat" id="economies-resultat" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="relance" aria-label="Accès à la simulation">
+      <div class="relance-contenu">
+        <h2 data-site="relanceTitre"></h2>
+        <a class="bouton-hero" href="#simulateur" data-ouvrir-simulation aria-controls="simulateur">
+          <span class="bouton-hero-texte">Estimer mes aides</span>
+          <span class="bouton-hero-fleche" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div class="consentement" id="consentement" role="region" aria-labelledby="consentement-texte" hidden>
+    <p id="consentement-texte">Puis-je mesurer, avec le pixel Meta, si mes publicités vous ont amené ici&nbsp;? <a href="confidentialite.html#mesure">En savoir plus</a></p>
+    <div class="consentement-choix">
+      <button type="button" class="consentement-bouton" data-consentement="non">Refuser</button>
+      <button type="button" class="consentement-bouton" data-consentement="oui">Accepter</button>
+    </div>
+  </div>
+  <footer class="pied" data-rendu="pied"></footer>
+</body>
+</html>
