@@ -42,7 +42,11 @@ window.SITE = {
 
     conseillerTitre: "Un accompagnement indépendant",
     conseillerDescription: "Vous pouvez faire vérifier votre estimation et être mis en relation avec un installateur certifié RGE. Votre conseiller indépendant suit le projet jusqu’à la mise en service.",
-    rappelIntro: "Un appel de quelques minutes pour vérifier votre estimation et répondre à vos questions. Sans engagement.",
+    estimationLegende: "d’aides publiques, hors prime énergie",
+    estimationPrimeEnergie: "Une prime énergie (CEE) versée par un fournisseur peut s’ajouter. Faisons le point sur le total de vos aides lors d’un appel sans engagement.",
+    verificationAidesSupplementaires: "Vérifier si je peux obtenir plus",
+    verificationEstimation: "Vérifier l’estimation",
+    rappelIntro: "En quelques minutes, je vérifie votre estimation et les aides complémentaires qui peuvent s’appliquer à votre projet. Sans engagement.",
     derouleTitre: "Après votre estimation",
   },
 

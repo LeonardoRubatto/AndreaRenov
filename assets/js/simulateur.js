@@ -371,36 +371,26 @@
   }
 
   /* ---------- Résultat ---------- */
-  var NOTES = {
-    "ecretement": function (r) { return "Toutes aides confondues (MaPrimeRénov' et prime CEE), le total ne peut pas dépasser " + Math.round(AIDES.ecretement[r.profil.id] * 100) + " % du prix des travaux, retenu dans la limite de " + C.euros(AIDES.plafondDepensePAC) + "."; },
-    "revenu-inconnu": function () { return "Le montant exact dépend de votre revenu fiscal de référence : je le vérifie avec vous."; },
-    "rose-exclu": function () { return "Au-dessus des plafonds « intermédiaires », MaPrimeRénov' ne finance plus la pompe à chaleur ; la prime CEE reste possible."; },
-    "age-a-verifier": function () { return "La maison doit avoir au moins " + AIDES.ageMinimumLogement + " ans (sauf remplacement d'une chaudière fioul) : on le vérifiera."; },
-    "bailleur": function () { return "Propriétaire bailleur : vous vous engagez à louer le logement en résidence principale pendant au moins 6 ans."; },
-    "exception-fioul": function () { return "Votre maison a moins de " + AIDES.ageMinimumLogement + " ans, mais le remplacement d'une chaudière fioul reste aidé."; },
-    "cuve": function () { return "La prime « dépose de cuve » est versée si la cuve à fioul est retirée ou neutralisée pendant les travaux."; },
-    "creation-circuit": function () { return "Sans radiateurs à eau, il faut créer un circuit de chauffage : c'est un chantier en plus, on en parle au téléphone."; },
-    "circuit-a-verifier": function () { return "Il faudra vérifier si la maison a des radiateurs à eau : sinon, un circuit de chauffage est à créer."; },
-  };
-
   function textesResultat(r) {
     var fossile = reponses.chauffage === "gaz" || reponses.chauffage === "fioul";
     var cee = fossile
       ? "La prime énergie CEE « Coup de pouce chauffage » s'ajoute : son montant dépend du fournisseur d'énergie, je la calcule avec vous."
       : "Une prime énergie CEE peut s'ajouter : son montant dépend du fournisseur d'énergie, je la calcule avec vous.";
     if (r.issue === "estimation") {
+      var legende = "<small>" + echapper(SITE.accueil.estimationLegende) + "</small>";
+      var primeEnergie = echapper(SITE.accueil.estimationPrimeEnergie);
       if (r.total !== null) {
         return {
           titre: "Vous pouvez recevoir",
-          montant: '<span data-compte="' + r.total + '">' + C.euros(r.total) + "</span><small>d'aides publiques pour votre pompe à chaleur</small>",
+          montant: '<span data-compte="' + r.total + '">' + C.euros(r.total) + "</span>" + legende,
           profil: '<span class="profil"><span class="pastille" style="--profil:' + r.profil.couleur + '" aria-hidden="true"></span>Profil ' + r.profil.nom + " · " + r.profil.categorie + "</span>",
-          texte: cee,
+          texte: primeEnergie,
         };
       }
       return {
         titre: "Selon vos revenus, vous pouvez recevoir",
-        montant: C.euros(r.totalMin) + " à " + C.euros(r.totalMax) + "<small>d'aides publiques pour votre pompe à chaleur</small>",
-        texte: cee,
+        montant: C.euros(r.totalMin) + " à " + C.euros(r.totalMax) + legende,
+        texte: primeEnergie,
       };
     }
     var t = {
@@ -422,13 +412,16 @@
     }, AIDES, SITE);
     dernierResultat = r;
     var t = textesResultat(r);
-    var notes = r.notes.filter(function (n) { return NOTES[n] && !(n === "ecretement" && !r.profil); });
+    var verification = r.issue === "estimation" ? SITE.accueil.verificationAidesSupplementaires : SITE.accueil.verificationEstimation;
     zone.innerHTML = '<div class="resultat entre resultat-' + r.issue + '">' +
       '<h2 class="resultat-titre" tabindex="-1" data-titre>' + t.titre + "</h2>" +
       (t.montant ? '<p class="resultat-montant">' + t.montant + "</p>" : "") +
       (t.profil || "") +
       '<p class="resultat-texte">' + t.texte + "</p>" +
-      (notes.length ? '<ul class="resultat-notes">' + notes.map(function (n) { return "<li>" + echapper(NOTES[n](r)) + "</li>"; }).join("") + "</ul>" : "") +
+      (r.formulaire ? '<p class="resultat-action"><a class="bouton-hero bouton-verification" href="#verification-estimation">' +
+        '<span class="bouton-hero-texte">' + echapper(verification) + '</span>' +
+        '<span class="bouton-hero-fleche" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>' +
+        '</a></p>' : "") +
       '<button type="button" class="retour" data-retour><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>Modifier mes réponses</button>' +
       "</div>";
     zone.querySelector("[data-retour]").addEventListener("click", revenir);
@@ -451,7 +444,7 @@
       : "Faire le point sur mon projet";
     contact.innerHTML =
       '<form class="contact" novalidate>' +
-        '<h3 class="contact-titre">' + titre + "</h3>" +
+        '<h3 class="contact-titre" id="verification-estimation" tabindex="-1">' + titre + "</h3>" +
         '<p class="contact-intro">' + echapper(SITE.accueil.rappelIntro) + "</p>" +
         '<div class="champ"><label for="c-prenom">Prénom</label><input id="c-prenom" name="prenom" autocomplete="given-name" maxlength="60" required aria-describedby="e-prenom"><p class="erreur-champ" id="e-prenom"></p></div>' +
         '<div class="champ"><label for="c-tel">Téléphone</label><input id="c-tel" name="telephone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required aria-describedby="e-tel"><p class="erreur-champ" id="e-tel"></p></div>' +

@@ -112,15 +112,15 @@ button { font: inherit; color: inherit; }
 }
 /* Balayage liquide horizontal : une nappe bleue au bord arrondi traverse le bouton de gauche à droite. */
 .bouton-hero::before, .bouton-sim::before {
-  content: ""; position: absolute; top: -2px; bottom: -2px; left: 0; width: calc(100% + 90px); z-index: -1; background: var(--bleu);
+  content: ""; position: absolute; top: -2px; bottom: -2px; left: 0; width: calc(100% + 90px); z-index: -1; background: var(--couleur-bouton-hero, var(--bleu));
   border-radius: 0 72px 72px 0 / 0 50% 50% 0; transform: translate3d(-100%, 0, 0); transition: transform 620ms var(--courbe);
 }
 .bouton-hero:hover::before, .bouton-hero:focus-visible::before, .bouton-sim:not(:disabled):hover::before, .bouton-sim:not(:disabled):focus-visible::before { transform: translate3d(0, 0, 0); }
 .bouton-hero-texte { transition: color 380ms var(--courbe); }
 .bouton-hero:hover .bouton-hero-texte, .bouton-hero:focus-visible .bouton-hero-texte { color: #fff; }
-.bouton-hero:hover .bouton-hero-fleche, .bouton-hero:focus-visible .bouton-hero-fleche { background: #fff; color: var(--bleu); }
+.bouton-hero:hover .bouton-hero-fleche, .bouton-hero:focus-visible .bouton-hero-fleche { background: #fff; color: var(--couleur-bouton-hero, var(--bleu)); }
 .bouton-hero:active { transform: scale(0.985); }
-.bouton-hero-fleche { flex: none; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: var(--bleu); color: #fff; transition: transform 300ms var(--courbe), background-color 380ms ease, color 380ms ease; }
+.bouton-hero-fleche { flex: none; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: var(--couleur-bouton-hero, var(--bleu)); color: #fff; transition: transform 300ms var(--courbe), background-color 380ms ease, color 380ms ease; }
 .bouton-hero-fleche svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .bouton-hero:hover .bouton-hero-fleche { transform: translateX(3px); }
 /* Un halo qui respire trois fois puis s'arrête (WCAG 2.2.2 : rien ne bouge indéfiniment). */
@@ -168,19 +168,21 @@ button { font: inherit; color: inherit; }
 .simulateur[data-fond="lumiere"] { background: var(--fond-lumiere); }
 .simulateur[data-fond="miel"] { background: var(--fond-miel); }
 /* Au résultat, un dégradé dans la couleur du profil (Bleu, Jaune, Violet, Rose) apparaît en fondu. */
+.simulateur[data-resultat] { --couleur-fond-resultat: var(--couleur-resultat, var(--or)); }
 .simulateur::before {
   content: ""; position: absolute; inset: 0; z-index: -2; opacity: 0; pointer-events: none; transition: opacity 800ms ease;
   background:
-    radial-gradient(100% 40% at 100% 0%, color-mix(in oklab, var(--couleur-resultat, #e8a64a) 35%, white), transparent 70%),
+    radial-gradient(100% 40% at 100% 0%, color-mix(in oklab, var(--couleur-fond-resultat, var(--or)) 35%, white), transparent 70%),
     linear-gradient(172deg,
-      color-mix(in oklab, var(--couleur-resultat, #e8a64a) 78%, white) 0%,
-      color-mix(in oklab, var(--couleur-resultat, #e8a64a) 44%, white) 42%,
-      color-mix(in oklab, var(--couleur-resultat, #e8a64a) 14%, white) 100%);
+      color-mix(in oklab, var(--couleur-fond-resultat, var(--or)) 78%, white) 0%,
+      color-mix(in oklab, var(--couleur-fond-resultat, var(--or)) 44%, white) 42%,
+      color-mix(in oklab, var(--couleur-fond-resultat, var(--or)) 14%, white) 100%);
 }
 .simulateur[data-resultat]::before { opacity: 1; }
 /* Issue sans profil (pas de MaPrimeRénov', rappel, arrêt) : un gris bleuté calme. */
-.simulateur[data-resultat="sans-mpr"]::before, .simulateur[data-resultat="rappel"]::before, .simulateur[data-resultat="arret"]::before {
-  background: linear-gradient(172deg, #8697b1 0%, #c3cddc 45%, #eef1f6 100%);
+.simulateur:is([data-resultat="sans-mpr"], [data-resultat="rappel"], [data-resultat="arret"]) { --couleur-fond-resultat: #8697b1; }
+.simulateur:is([data-resultat="sans-mpr"], [data-resultat="rappel"], [data-resultat="arret"])::before {
+  background: linear-gradient(172deg, var(--couleur-fond-resultat) 0%, #c3cddc 45%, #eef1f6 100%);
 }
 .simulateur .lignes-masque { position: absolute; inset: 0; z-index: -1; pointer-events: none; color: #ffe2a8; opacity: 0.8;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent); }
@@ -263,9 +265,17 @@ input[aria-invalid="true"] { border-color: var(--erreur); }
 .profil { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 7px 12px; border-radius: 999px; background: color-mix(in oklab, var(--profil) 14%, white); font-size: 0.9375rem; font-weight: 600; }
 .pastille { display: inline-block; width: 0.75em; height: 0.75em; border-radius: 50%; background: var(--profil); flex: none; }
 .resultat-texte { margin-top: 14px; color: var(--nuit-2); }
-.resultat-notes { margin: 18px 0 0; padding: 16px 0 0; border-top: 1px solid var(--trait); list-style: none; display: grid; gap: 10px; font-size: 0.9375rem; color: var(--nuit-2); }
-.resultat-notes li { display: flex; gap: 10px; }
-.resultat-notes li::before { content: ""; flex: none; width: 5px; height: 5px; margin-top: 10px; border-radius: 50%; background: var(--or); }
+.resultat-action { margin-top: 18px; }
+.bouton-hero.bouton-verification {
+  --couleur-bouton-hero: color-mix(in oklab, var(--couleur-fond-resultat) 50%, var(--nuit));
+  min-width: 0; min-height: 60px; padding: 7px 7px 7px 20px; gap: 12px;
+  border: 1px solid currentColor; color: var(--couleur-bouton-hero); box-shadow: none; font-size: 1.0625rem;
+  background: color-mix(in oklab, var(--couleur-fond-resultat) 22%, var(--blanc));
+}
+.bouton-verification::after { content: none; }
+.bouton-verification .bouton-hero-texte { color: var(--nuit); }
+.bouton-verification .bouton-hero-fleche { width: 44px; height: 44px; }
+@media (min-width: 960px) { .bouton-verification { width: max-content; max-width: 100%; } }
 
 /* Demande de rappel (autocomplete="given-name / tel / email" : le téléphone propose de remplir). */
 .contact { display: grid; gap: 16px; }
