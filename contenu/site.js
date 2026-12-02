@@ -28,7 +28,7 @@ window.SITE = {
 
   // Adresse du script Google Apps Script qui reçoit les demandes (voir backend/INSTALLATION.md).
   // Tant qu'elle est vide, le formulaire affiche une erreur au lieu de faire semblant d'envoyer.
-  envoiDemandes: { url: "" },
+  envoiDemandes: { url: "https://script.google.com/macros/s/AKfycbxhr_9so065J25NN6WJX43Xh8CYfDRivICcDNisvL1CqiVfH1Dqb_-zi1vAaxfvtbc95Q/exec" },
 
   // Pixel Meta (publicités Facebook / Instagram). Ne se charge qu'après accord du visiteur.
   metaPixel: "1294371442574234",
