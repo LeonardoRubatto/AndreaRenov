@@ -62,6 +62,9 @@ def partage() -> None:
 
 def main() -> None:
     icone(32, 0.94, 25).save(ROOT / "favicon-32.png")
+    # Google n'affiche un favicon dans ses résultats que si le PNG est un multiple de 48 px.
+    icone(48, 0.92, 21).save(ROOT / "favicon-48.png")
+    icone(96, 0.88, 17).save(ROOT / "favicon-96.png")
     icone(180, 0.84, 11, arrondi=0.0).convert("RGB").save(ROOT / "apple-touch-icon.png")
     icone(192, 0.84, 11).save(ROOT / "favicon-192.png")
     icone(48, 0.92, 21).save(ROOT / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
