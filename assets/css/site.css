@@ -417,7 +417,9 @@ input[aria-invalid="true"] { border-color: var(--erreur); }
 .pied-credit a:hover { text-decoration: underline; }
 
 /* ---------- Consentement ---------- */
-.consentement { display: grid; gap: 12px; max-width: var(--largeur); margin: 0 auto; padding: 16px var(--marge); border-top: 1px solid var(--trait); font-size: 0.875rem; line-height: 1.4; }
+/* Petite carte discrète en bas à gauche ; « Refuser » et « Accepter » restent identiques (exigence CNIL). */
+.consentement { position: fixed; z-index: 50; left: 12px; right: 12px; bottom: 12px; display: grid; gap: 8px; max-width: 340px; padding: 12px 14px; background: var(--blanc); border: 1px solid var(--trait); border-radius: var(--rayon); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); font-size: 0.8125rem; line-height: 1.35; }
+.consentement p { margin: 0; }
 .consentement[hidden] { display: none; }
 .consentement-choix { display: flex; flex-wrap: wrap; gap: 8px; }
 .consentement-bouton { min-height: 44px; padding: 0 18px; border-radius: var(--rayon); border: 1px solid var(--nuit); background: var(--blanc); color: var(--nuit); font-weight: 600; cursor: pointer; }
@@ -482,7 +484,6 @@ input[aria-invalid="true"] { border-color: var(--erreur); }
   .relance .bouton-hero { justify-self: auto; }
   .pied-interieur { grid-template-columns: 2fr 1.4fr 1fr; padding-top: 56px; }
   .pied-liens { flex-direction: column; gap: 0; }
-  .consentement { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
 }
 
 /* ---------- Arrivée des blocs (examples/section-transitions, « rise », une fois) ---------- */

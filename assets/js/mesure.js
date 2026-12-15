@@ -85,6 +85,16 @@
   if (c === "oui") chargerPixel();
   else if (c === null && bandeau && SITE.metaPixel) bandeau.hidden = false;
 
+  /* Clic sur un numéro de téléphone = prise de contact (une seule fois par page).
+     Écouteur sur le document : couvre aussi les liens créés après coup par rendu.js et le simulateur. */
+  var contactEnvoye = false;
+  document.addEventListener("click", function (e) {
+    var lien = e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (!lien || contactEnvoye) return;
+    contactEnvoye = true;
+    window.MESURE.evenement("Contact");
+  });
+
   window.MESURE = {
     evenement: function (nom, perso) {
       var decision = choix();

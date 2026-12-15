@@ -17,13 +17,13 @@ window.SITE = {
 
   // ⚠️ À RENSEIGNER pour les mentions légales (obligatoires avant publication).
   editeur: {
-    nomComplet: null,            // ex. "Andreas Nom" — nom et prénom de l'entrepreneur
-    adresse: null,               // ex. "12 rue …, 91000 Ville"
+    nomComplet: "Andreas Miambanzila",
+    adresse: "104 rue Lauriston, 75116 Paris",
   },
   hebergeur: {
-    nom: null,                   // ex. "Cloudflare, Inc." ou "GitHub, Inc."
-    adresse: null,
-    site: null,
+    nom: "Cloudflare, Inc. (Cloudflare Pages)",
+    adresse: "101 Townsend St, San Francisco, CA 94107, États-Unis",
+    site: "https://www.cloudflare.com",
   },
 
   // Adresse du script Google Apps Script qui reçoit les demandes (voir backend/INSTALLATION.md).

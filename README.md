@@ -50,6 +50,21 @@ mettre son nom dans `active`.
 - [ ] Dans Meta Ads, utiliser l'URL avec les paramètres UTM (`?utm_source=meta&utm_campaign=…&utm_content=…`) :
       ils apparaissent dans le tableau.
 
+## Publicités Meta
+
+Événements envoyés au pixel (après « Accepter » seulement) : `PageView`, `SimulationResult` (résultat vu),
+`Lead` (formulaire envoyé), `Contact` (clic sur le numéro de téléphone, une fois par page).
+Aucune donnée personnelle n'est transmise à Meta.
+
+URL de destination à coller dans chaque annonce (champ « Paramètres d'URL » de Meta) :
+
+```
+utm_source=meta&utm_medium=paid&utm_campaign={{campaign.name}}&utm_content={{ad.name}}
+```
+
+Les `{{…}}` sont remplacés par Meta ; les noms arrivent dans les colonnes Campagne et Annonce du tableau.
+Les noms de campagne ne doivent contenir ni accent ni espace (utiliser `-`).
+
 ## Publier
 
 Le dossier se publie tel quel : racine du dépôt = racine du site, aucune commande de build (Cloudflare Pages,
