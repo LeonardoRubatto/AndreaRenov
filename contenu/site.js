@@ -12,7 +12,7 @@ window.SITE = {
   email: "andreas.miambanzila@gmail.com",
   siret: "10665517800015",
 
-  // ⚠️ À CONFIRMER : nom de domaine définitif (sert aux balises de partage et au plan du site).
+  // Nom de domaine (confirmé, en ligne) : sert aux balises de partage et au plan du site.
   domaine: "https://andreasrenov.fr",
 
   // ⚠️ À RENSEIGNER pour les mentions légales (obligatoires avant publication).

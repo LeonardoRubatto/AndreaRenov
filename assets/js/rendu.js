@@ -85,7 +85,6 @@
     if (!SITE.editeur.nomComplet) manquants.push("nom et prénom de l'entrepreneur");
     if (!SITE.editeur.adresse) manquants.push("adresse postale de l'éditeur");
     if (!SITE.hebergeur.nom || !SITE.hebergeur.adresse) manquants.push("nom et adresse de l'hébergeur");
-    if (/andreasrenov\.fr/.test(SITE.domaine)) manquants.push("nom de domaine à confirmer");
     if (manquants.length) {
       alerte.hidden = false;
       alerte.querySelector("[data-alerte-liste]").textContent = manquants.join(" ; ") + ".";

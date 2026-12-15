@@ -4,5 +4,4 @@ Disallow: /design/
 Disallow: /tests/
 Disallow: /backend/
 
-# ⚠️ Domaine à confirmer (voir contenu/site.js)
 Sitemap: https://andreasrenov.fr/sitemap.xml
