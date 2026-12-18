@@ -1,0 +1,19 @@
+# Cloudflare Pages : en-têtes de sécurité du site (même rôle que dans le site du Grand Oral).
+# Les en-têtes nosniff et Referrer-Policy sont déjà ajoutés par Cloudflare : ne pas les doubler.
+# Content-Security-Policy : tout vient du site lui-même ; exceptions strictement nécessaires :
+#  - connect.facebook.net et www.facebook.com : pixel Meta, chargé seulement après accord du visiteur (assets/js/mesure.js) ;
+#  - script.google.com et script.googleusercontent.com : envoi des demandes au script Google (contenu/site.js).
+# style-src 'unsafe-inline' : quelques attributs style="" dans les pages (ex. --steps).
+/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.facebook.com; font-src 'self'; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.facebook.com https://connect.facebook.net; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+# Images, vidéos, polices : revérifiées chaque jour (une image remplacée sous le même nom apparaît sous 24 h).
+/assets/*
+  Cache-Control: public, max-age=86400
+# L'adresse pages.dev ne doit jamais être indexée en concurrence du vrai domaine.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+# Le vrai domaine ne se charge qu'en HTTPS (six mois ; ni sous-domaines, ni liste « preload », pour pouvoir revenir en arrière).
+https://andreasrenov.fr/*
+  Strict-Transport-Security: max-age=15552000
